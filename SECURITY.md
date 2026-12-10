@@ -1,6 +1,6 @@
 # Security policy
 
-CodeVerity AI is in preparation; this repository does not currently operate a review service. Report potential vulnerabilities privately to the repository maintainer. Avoid sharing private diffs, credentials, personal data or exploit payloads in public issues.
+CodeVerity AI operates a public demonstration at https://codeverity-ai.onrender.com/. Live model inference is disabled on the maintained deployment. The demo uses bounded, process-local anonymous sessions; it is not an authenticated production service. Report potential vulnerabilities privately to the repository maintainer. Avoid sharing private diffs, credentials, personal data or exploit payloads in public issues.
 
 ## Release requirements
 

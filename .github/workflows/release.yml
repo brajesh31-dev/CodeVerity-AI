@@ -1,0 +1,49 @@
+name: Release CodeVerity AI
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+      - 'docs/releases/v1.0.0.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: codeverity-release-v1
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public application
+        run: python scripts/public_smoke.py
+      - name: Require application and documentation checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 80); do
+            runs=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=$COMMIT&per_page=50")
+            if jq -e '[.workflow_runs[] | select(.name == "Application CI" or .name == "Documentation checks") | select(.conclusion == "success") | .name] | unique | length == 2' <<< "$runs" >/dev/null; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.0.0 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+          else
+            gh release create v1.0.0 --target "${{ github.sha }}" --title "CodeVerity AI v1.0.0" --notes-file docs/releases/v1.0.0.md
+          fi

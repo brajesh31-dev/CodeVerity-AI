@@ -7,7 +7,7 @@ docker build -t codeverity-ai .
 docker run --rm -p 8000:8000 codeverity-ai
 ~~~
 
-Use [Deploy to Render](https://render.com/deploy?repo=https://github.com/brajesh31-dev/CodeVerity-AI) to connect the repository to a Render Blueprint and verify the Docker build and /api/health. Keep live inference disabled by default, use HTTPS secure cookies, and configure approved origins. Do not expose credentials or private submissions. The Streamlit alternative runs app/main.py. Production deployment requires further work on authentication, shared storage, and rate controls. The [GitHub Pages showcase](https://brajesh31-dev.github.io/CodeVerity-AI/) is verified live; it is not an execution environment for the API. The Render application URL is not yet verified.
+Use [Deploy to Render](https://render.com/deploy?repo=https://github.com/brajesh31-dev/CodeVerity-AI) to connect the repository to a Render Blueprint and verify the Docker build and /api/health. Keep live inference disabled by default, use HTTPS secure cookies, and configure approved origins. Do not expose credentials or private submissions. The Streamlit alternative runs app/main.py. Production deployment requires further work on authentication, shared storage, and rate controls. The [GitHub Pages showcase](https://brajesh31-dev.github.io/CodeVerity-AI/) is verified live; it is not an execution environment for the API. The [Render application](https://codeverity-ai.onrender.com/) is provisioned and reported live by Render. Hosting logs confirmed HTTP 200 responses for the homepage, health endpoint and assets.
 
 ## Showcase publishing
 
@@ -15,4 +15,4 @@ The Publish CodeVerity showcase workflow selects a successful browser smoke-test
 
 ## Full application acceptance
 
-Verify the actual Render service URL, /api/health, the review page and session isolation using synthetic samples. Only then add the full application URL to README and repository metadata. Do not use the showcase URL as the API base.
+The release workflow validates the maintained service URL, `/api/health`, the frontend routes, secure cookies and session isolation using synthetic samples. The maintained service uses the free plan in Singapore, auto-deploys from main and operates in mock mode. Do not use the showcase URL as the API base. Free services may sleep when idle; cold starts can take longer than warm requests.

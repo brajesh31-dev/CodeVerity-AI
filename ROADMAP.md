@@ -11,6 +11,7 @@
 | Automated desktop/mobile browser smoke test | Passed |
 | Fresh application screenshots | Published |
 | GitHub Pages showcase | Deployed and verified |
-| Render full application and official release | Pending |
+| Render full application | Live in mock mode |
+| Release verification and v1.0.0 | Automated release gate |
 
-Release decisions require green CI, dependency and security review, verified deployment, and accurate claims. Anonymous demo sessions are not a production authentication solution.
+Future release decisions require green CI, dependency and security review, verified deployment, and accurate claims. Anonymous demo sessions are not a production authentication solution.

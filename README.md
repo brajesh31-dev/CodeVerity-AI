@@ -4,14 +4,16 @@
 
 Maintained by **Brajesh Kumar** ([brajesh31-dev](https://github.com/brajesh31-dev), formerly brajesh31) · [Portfolio](https://brajesh31.com/) · [MIT License](LICENSE).
 
-[![Application CI](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml) [![Documentation checks](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Application CI](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml) [![Documentation checks](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml) [![Browser tests](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/browser-smoke.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/browser-smoke.yml) [![Container checks](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/container-ci.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/container-ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 The full hardened source has been imported. Historical reports and evaluation artifacts are retained with their provenance.
 
 **AI-assisted first-pass pull request review and mentor triage, with static checks, structured feedback and code similarity analysis.**
 
 - **Project showcase:** [Live on GitHub Pages](https://brajesh31-dev.github.io/CodeVerity-AI/) — verified static documentation and real application screenshots.
-- **Full application:** Render web service not yet provisioned; deploy the React + FastAPI application using the button below.
+- **Full application:** [Launch CodeVerity AI](https://codeverity-ai.onrender.com/) — live React + FastAPI service in mock mode.
+- **API:** [Interactive documentation](https://codeverity-ai.onrender.com/docs) · [Health](https://codeverity-ai.onrender.com/api/health).
+- **Showcase:** [GitHub Pages](https://brajesh31-dev.github.io/CodeVerity-AI/).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/brajesh31-dev/CodeVerity-AI)
 - **Reports:** [AI Opportunity Report](docs/AI_Opportunity_Report.md) · [Technical Approach](docs/Technical_Approach.md) · [Evaluation results](eval/results.md)
@@ -129,7 +131,7 @@ python data/build_samples.py   # regenerate sample diffs
 
 ## Security hardening and verification
 
-56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. The imported baseline subsequently passed Python CI and the TypeScript/Vite production build on GitHub Actions. The Chromium desktop/mobile smoke test subsequently passed for all three routes. The GitHub Pages showcase is deployed and passed its public asset health checks; full hosted backend deployment remains a separate release gate. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
+56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. The imported baseline subsequently passed Python CI and the TypeScript/Vite production build on GitHub Actions. The Chromium desktop/mobile smoke test subsequently passed for all three routes. The GitHub Pages showcase is deployed and passed its public asset health checks; the production Docker checks passed and Render reports the full application live. The release workflow performs independent public endpoint and session-isolation checks. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
 
 ## Environment variables
 
@@ -174,7 +176,7 @@ docs/                   AI_Opportunity_Report.md, Technical_Approach.md
 1. Confirm the latest Python and frontend verification before deploying.
 2. Use the Deploy to Render button above, or in Render choose **New → Blueprint** and select the repo. `render.yaml` defines one Docker web service (the [`Dockerfile`](Dockerfile) builds the frontend with `npm ci && npm run build`, installs the Python requirements, and starts `uvicorn api.server:app --host 0.0.0.0 --port $PORT`).
 3. Keep mock mode enabled for a public demo; configure any optional credentials only in the hosting platform settings. Keep secure cookies enabled on HTTPS. Review [security boundaries](SECURITY.md) before enabling live mode.
-4. After the deploy, check `https://<service>.onrender.com/api/health` and paste the URL at the top of this README. Free instances sleep when idle, so the first request can take about a minute.
+4. After deploying your own instance, check its `/api/health` endpoint. The maintained instance is [codeverity-ai.onrender.com](https://codeverity-ai.onrender.com/). Free instances sleep when idle, so the first request can take about a minute.
 
 The public endpoint limits each IP to 30 reviews per hour to protect your LLM quota. The How it works page links to this repository by default; set `VITE_REPO_URL` at build time to override the destination.
 
