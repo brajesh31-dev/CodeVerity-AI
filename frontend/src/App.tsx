@@ -29,7 +29,14 @@ export default function App() {
         </Routes>
       </main>
       <footer className="border-t border-line py-8 text-center">
-        <p className="hint">CodeVerity AI · Local adaptation · original project provenance in documentation · AI reviews are a first pass; mentors have the final say.</p>
+        <p className="font-headline text-sm font-bold text-ink">CodeVerity AI · Maintained by Brajesh Kumar</p>
+        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 px-4 text-sm text-primary">
+          <a href="https://brajesh31.com/" target="_blank" rel="noreferrer">Portfolio</a>
+          <a href="https://github.com/brajesh31-dev/CodeVerity-AI" target="_blank" rel="noreferrer">Source code</a>
+          <a href="https://github.com/brajesh31-dev/CodeVerity-AI/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+          <a href="https://github.com/brajesh31-dev/CodeVerity-AI/blob/main/PROVENANCE.md" target="_blank" rel="noreferrer">Project provenance</a>
+        </div>
+        <p className="hint mt-3 px-4">AI reviews are a first pass; mentors have the final say.</p>
       </footer>
     </BrowserRouter>
   );
