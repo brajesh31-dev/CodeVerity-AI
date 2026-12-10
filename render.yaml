@@ -3,15 +3,12 @@ services:
     name: codeverity-ai
     runtime: docker
     plan: free
+    branch: main
     healthCheckPath: /api/health
     envVars:
       - key: CODEVERITY_SECURE_COOKIE
         value: "1"
       - key: CODEVERITY_ENABLE_LIVE
         value: "0"
-      - key: GROQ_API_KEY
-        sync: false
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: GITHUB_TOKEN
-        sync: false
+# Optional model and GitHub credentials can be added in Render settings.
+# No secrets or provider keys are needed to run the default mock-mode demo.
