@@ -19,6 +19,7 @@ jobs:
   publish:
     if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
       actions: read
@@ -33,13 +34,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          read -r run sha < <(gh api "repos/${{ github.repository }}/actions/workflows/browser-smoke.yml/runs?branch=main&status=success&per_page=30" --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")][0] | [.id,.head_sha] | @tsv')
-          test -n "$run"
-          test -n "$sha"
-          git cat-file -e "$sha^{commit}"
-          git diff --exit-code "$sha" HEAD -- frontend api app data/samples scripts/browser_smoke.py requirements.txt
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          for attempt in $(seq 1 60); do
+            matches=$(gh api "repos/${{ github.repository }}/actions/workflows/browser-smoke.yml/runs?branch=main&status=success&per_page=30" --jq '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | [.id,.head_sha] | @tsv')
+            while read -r run sha; do
+              if [ -n "${run:-}" ] && [ -n "${sha:-}" ] && git cat-file -e "$sha^{commit}" 2>/dev/null && git diff --quiet "$sha" HEAD -- frontend api app data/samples scripts/browser_smoke.py requirements.txt; then
+                echo "run=$run" >> "$GITHUB_OUTPUT"
+                echo "sha=$sha" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            done <<< "$matches"
+            echo "Waiting for successful browser captures matching the current application source."
+            git fetch origin main --quiet
+            sleep 15
+          done
+          echo "::error::No successful browser capture matching the application source."
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           name: codeverity-browser-screenshots
