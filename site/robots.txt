@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brajesh31-dev.github.io/CodeVerity-AI/sitemap.xml
