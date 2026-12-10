@@ -16,3 +16,16 @@ Maintainer: Brajesh Kumar · [brajesh31-dev](https://github.com/brajesh31-dev)
 | [License](../LICENSE) | MIT for project-owned material |
 | [External notices](../THIRD_PARTY_LICENSES.md) | Upstream evaluation sample terms |
 | [Roadmap](../ROADMAP.md) | Remaining work |
+
+## Additional technical guides
+
+| Guide | Focus |
+| --- | --- |
+| [Architecture](architecture.md) | Components and data flow |
+| [API reference](api-reference.md) | REST endpoints |
+| [Configuration](configuration.md) | Environment and secrets |
+| [SEO](seo.md) | Identity and metadata |
+| [Installation](../INSTALLATION.md) | Local development setup |
+| [FAQ](../FAQ.md) | Common questions |
+| [Agent guide](../AGENTS.md) | Engineering constraints |
+| [Authors](../AUTHORS.md) | Attribution |
