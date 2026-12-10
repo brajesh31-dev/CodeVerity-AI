@@ -16,9 +16,11 @@ COPY app ./app
 COPY api ./api
 COPY data/samples ./data/samples
 COPY docs ./docs
+COPY assets/branding ./assets/branding
 COPY eval/results.md ./eval/results.md
 COPY --from=web /web/dist ./frontend/dist
 # Render injects $PORT; default 8000 for local `docker run`
 ENV PORT=8000
 EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ.get('PORT','8000')+'/api/health', timeout=4).read()"
 CMD ["sh", "-c", "uvicorn api.server:app --host 0.0.0.0 --port ${PORT}"]
