@@ -4,7 +4,7 @@
 
 Maintained by **Brajesh Kumar** ([brajesh31-dev](https://github.com/brajesh31-dev), formerly brajesh31) · [Portfolio](https://brajesh31.com/) · [MIT License](LICENSE).
 
-[![Documentation checks](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Application CI](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/ci.yml) [![Documentation checks](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml/badge.svg)](https://github.com/brajesh31-dev/CodeVerity-AI/actions/workflows/docs-check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 The full hardened source has been imported. Historical reports and evaluation artifacts are retained with their provenance.
 
@@ -48,7 +48,7 @@ Engineering mentors can face large queues of pull requests. CodeVerity AI provid
 - **Deterministic checks:** hardcoded secrets, SQL injection, debug leftovers, TODOs, missing tests, N+1 queries, unlocked thread state, huge PRs, bad commit messages.
 - **LLM rubric review** (correctness, code quality, security, testing, roadmap alignment) with strict, pydantic-validated JSON, inline comments with suggestions, and triage `AUTO_APPROVE | NEEDS_MENTOR | BLOCKER`. Groq (gpt-oss-120b) → Gemini 2.5 flash fallback → **deterministic mock mode**, for fallback when provider calls fail.
 - **Hallucination guard:** comments pointing at lines that are not in the diff are dropped.
-- **Copy detection:** TF-IDF char n-grams over normalized code (survives variable renaming).
+- **Similarity detection:** TF-IDF char n-grams over normalized code (heuristic; not proof of copying).
 - **Mentor dashboard:** priority-sorted queue, triage badges, copy flags, estimated mentor-minutes saved.
 - **Evaluation + tests:** labeled samples, `eval/run_eval.py`, Python unit and API tests (core + API).
 
@@ -120,7 +120,7 @@ python data/build_samples.py   # regenerate sample diffs
 
 ## Security hardening and verification
 
-56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. Frontend build and browser verification are still pending because npm dependencies were unavailable in the environment. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
+56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. The imported baseline subsequently passed Python CI and the TypeScript/Vite production build on GitHub Actions. Browser verification and deployment remain separate release gates. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
 
 ## Environment variables
 
@@ -167,7 +167,7 @@ docs/                   AI_Opportunity_Report.md, Technical_Approach.md
 3. Keep mock mode enabled for a public demo; configure any optional credentials only in the hosting platform settings. Keep secure cookies enabled on HTTPS. Review [security boundaries](SECURITY.md) before enabling live mode.
 4. After the deploy, check `https://<service>.onrender.com/api/health` and paste the URL at the top of this README. Free instances sleep when idle, so the first request can take about a minute.
 
-The public endpoint limits each IP to 30 reviews per hour to protect your LLM quota. Set `VITE_REPO_URL` at build time to show a GitHub link on the "How it works" page.
+The public endpoint limits each IP to 30 reviews per hour to protect your LLM quota. The How it works page links to this repository by default; set `VITE_REPO_URL` at build time to override the destination.
 
 ## Streamlit deployment
 
