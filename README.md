@@ -204,6 +204,15 @@ The set is tiny and labeled by one person; the mock reviewer is rule-based and t
 | [Changelog](CHANGELOG.md) | Version history |
 | [Roadmap](ROADMAP.md) | Next engineering milestones |
 | [Maintainers](MAINTAINERS.md) | Brajesh Kumar, project maintainer |
+| [Installation](INSTALLATION.md) | Detailed local setup |
+| [FAQ](FAQ.md) | Common questions |
+| [Architecture](docs/architecture.md) | Component responsibilities |
+| [API reference](docs/api-reference.md) | Endpoints and behavior |
+| [Configuration](docs/configuration.md) | Environment variables |
+| [SEO](docs/seo.md) | Branding and discoverability |
+| [Authors](AUTHORS.md) | Current maintenance and attribution |
+| [Agent guide](AGENTS.md) | Engineering guardrails |
+| [Citation](CITATION.cff) | Software citation |
 
 ## License
 
