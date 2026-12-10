@@ -14,7 +14,7 @@ permissions:
   contents: read
 concurrency:
   group: codeverity-showcase
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   publish:
     if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request') }}
@@ -32,10 +32,19 @@ jobs:
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_RUN: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
           for attempt in $(seq 1 60); do
-            matches=$(gh api "repos/${{ github.repository }}/actions/workflows/browser-smoke.yml/runs?branch=main&status=success&per_page=30" --jq '.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch") | [.id,.head_sha] | @tsv')
+            matches=$(
+              if [ -n "$EVENT_RUN" ]; then
+                gh api "repos/${{ github.repository }}/actions/runs/$EVENT_RUN" --jq 'select(.name == "Browser smoke tests" and .conclusion == "success" and .head_branch == "main" and (.event == "push" or .event == "workflow_dispatch")) | [.id,.head_sha] | @tsv'
+              fi
+              gh api "repos/${{ github.repository }}/actions/runs?branch=main&per_page=100" --jq '.workflow_runs[] | select(.name == "Browser smoke tests" and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch")) | [.id,.head_sha] | @tsv'
+              # Verified initial SEO-era browser run, retained as a fallback only
+              # if its application source exactly matches HEAD.
+              gh api "repos/${{ github.repository }}/actions/runs/48547264505" --jq 'select(.name == "Browser smoke tests" and .conclusion == "success" and .head_branch == "main") | [.id,.head_sha] | @tsv'
+            )
             while read -r run sha; do
               if [ -n "${run:-}" ] && [ -n "${sha:-}" ] && git cat-file -e "$sha^{commit}" 2>/dev/null && git diff --quiet "$sha" HEAD -- frontend api app data/samples scripts/browser_smoke.py requirements.txt; then
                 echo "run=$run" >> "$GITHUB_OUTPUT"
