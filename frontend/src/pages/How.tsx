@@ -1,14 +1,14 @@
 import { BookOpen, FileSearch, GitBranch, Gauge, ListOrdered, ScanLine, ShieldCheck, Sparkles, Copy, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 
-const REPO = (import.meta.env.VITE_REPO_URL as string | undefined)?.replace(/\/$/, "");
+const REPO = (import.meta.env.VITE_REPO_URL as string | undefined)?.replace(/\/$/, "") || "https://github.com/brajesh31-dev/CodeVerity-AI";
 
 const STEPS: { icon: ReactNode; title: string; body: string; file: string }[] = [
   { icon: <GitBranch />, title: "1 · Ingest", body: "Fetch a public PR through the GitHub REST API (or take a pasted diff) with the intern's track and roadmap stage.", file: "github.py" },
   { icon: <FileSearch />, title: "2 · Parse", body: "Unified diff becomes files, hunks and exact line numbers, so every comment can be anchored to a real line.", file: "diff_parser.py" },
   { icon: <ScanLine />, title: "3 · Static checks", body: "Millisecond heuristics: leaked secrets, SQL injection, missing tests, N+1 queries, thread races, debug leftovers, commit hygiene.", file: "static_checks.py" },
   { icon: <Sparkles />, title: "4 · LLM rubric review", body: "Groq gpt-oss-120b (Gemini 2.5 flash fallback, deterministic demo fallback) scores five rubric areas as strict, validated JSON. Comments on lines that don't exist are dropped.", file: "llm_reviewer.py" },
-  { icon: <Copy />, title: "5 · Copy detection", body: "TF-IDF over character n-grams of normalized code. Renaming variables or editing comments doesn't hide a copied PR.", file: "similarity.py" },
+  { icon: <Copy />, title: "5 · Copy detection", body: "TF-IDF over character n-grams of normalized code. Normalization can reduce sensitivity to superficial edits; similarity is advisory, not proof of copying.", file: "similarity.py" },
   { icon: <ListOrdered />, title: "6 · Triage", body: "Static, LLM and similarity signals merge into a priority score. The LLM can never wave through a critical finding.", file: "triage.py" },
 ];
 
@@ -80,11 +80,12 @@ export default function How() {
         <BookOpen className="h-6 w-6 text-primary" aria-hidden />
         <h2 id="docs" className="mt-3 text-lg font-extrabold">Read more</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <ReportLink href="/reports/AI_Opportunity_Report.md">AI Opportunity Report</ReportLink>
-          <ReportLink href="/reports/Technical_Approach.md">Technical Approach</ReportLink>
-          <ReportLink href="/reports/results.md">Evaluation results</ReportLink>
+          <ReportLink href="/reports/AI_Opportunity_Report.md">Historical opportunity report</ReportLink>
+          <ReportLink href="/reports/Technical_Approach.md">Historical technical approach</ReportLink>
+          <ReportLink href="/reports/results.md">Historical evaluation results</ReportLink>
           {REPO && <ReportLink href={REPO}>GitHub repository</ReportLink>}
         </div>
+        <p className="hint mt-4">Maintained by Brajesh Kumar · <a className="text-primary underline" href="https://brajesh31.com/">Portfolio</a>. Historical materials retain their original attribution.</p>
       </section>
     </div>
   );
