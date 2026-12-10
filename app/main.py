@@ -17,7 +17,7 @@ from app.core.pipeline import Store, Submission, analyze, load_samples, preload_
 from app.core.rubric import TRACKS, WEEKS
 from app.core.similarity import DEFAULT_THRESHOLD
 
-st.set_page_config(page_title="CodeVerity AI", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="CodeVerity AI | Brajesh Kumar", page_icon=str(Path(__file__).resolve().parents[1] / "assets" / "branding" / "logo.svg"), layout="wide")
 
 BADGE = {"AUTO_APPROVE": "🟢 AUTO_APPROVE", "NEEDS_MENTOR": "🟡 NEEDS_MENTOR", "BLOCKER": "🔴 BLOCKER"}
 SEV_ICON = {"critical": "🔴", "warning": "🟠", "info": "🔵"}
@@ -37,10 +37,11 @@ live = os.getenv("CODEVERITY_ENABLE_LIVE") == "1" and bool(get_secret("GROQ_API_
 with st.sidebar:
     st.title("🔍 CodeVerity AI")
     st.caption("AI first-pass PR review + mentor triage for developer teams")
+    st.markdown("Maintained by **Brajesh Kumar** · [Portfolio](https://brajesh31.com/) · [GitHub](https://github.com/brajesh31-dev/CodeVerity-AI)")
     if live:
         st.success("LLM mode: live (Groq, Gemini fallback)")
     else:
-        st.info("LLM mode: **MOCK** (no API key set). Static checks, similarity and triage are real; "
+        st.info("LLM mode: **MOCK** (live mode disabled or no provider configured). Static checks, similarity and triage are real; "
                 "the rubric review is rule-based.")
     threshold = st.slider("Copy-detection threshold", 0.5, 1.0, DEFAULT_THRESHOLD, 0.01)
     consent_live = st.checkbox("I consent to sending authorized code to configured model providers", value=False, disabled=not live)
