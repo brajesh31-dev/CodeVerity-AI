@@ -6,7 +6,3 @@ frontend/dist
 data/store.json
 .streamlit/secrets.toml
 tests
-.env
-.env.*
-!.env.example
-.pytest_cache
