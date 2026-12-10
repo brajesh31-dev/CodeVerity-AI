@@ -61,6 +61,12 @@ The local preparation reported 56 passing Python tests, including 12 new regress
 | [Accessibility](ACCESSIBILITY.md) | Interface and documentation review |
 | [Support](SUPPORT.md) | Reporting and feedback |
 | [Code of conduct](CODE_OF_CONDUCT.md) | Community expectations |
+| [Privacy](PRIVACY.md) | Data-handling boundaries |
+| [Disclaimer](DISCLAIMER.md) | Review and evaluation limitations |
+| [Maintainers](MAINTAINERS.md) | Adaptation maintenance identity |
+| [Changelog](CHANGELOG.md) | Repository changes |
+| [Testing](docs/testing.md) | Verification plan |
+| [Deployment](docs/deployment.md) | Release and hosting requirements |
 
 ## Publication and licensing
 
