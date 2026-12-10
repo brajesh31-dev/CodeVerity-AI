@@ -1,0 +1,8 @@
+/* CodeVerity AI */
+Maintainer: Brajesh Kumar
+GitHub: https://github.com/brajesh31-dev
+Portfolio: https://brajesh31.com/
+Identity: brajesh31, brajesh31-dev
+Repository: https://github.com/brajesh31-dev/CodeVerity-AI
+License: MIT for project-owned material
+Historical and upstream credits: PROVENANCE.md, THIRD_PARTY_LICENSES.md
