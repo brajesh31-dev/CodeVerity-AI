@@ -1,0 +1,65 @@
+name: Container deployment checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'render.yaml'
+      - 'api/**'
+      - 'app/**'
+      - 'frontend/**'
+      - 'requirements.txt'
+      - 'data/samples/**'
+      - '.github/workflows/container-ci.yml'
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'render.yaml'
+      - 'api/**'
+      - 'app/**'
+      - 'frontend/**'
+      - 'requirements.txt'
+      - 'data/samples/**'
+      - '.github/workflows/container-ci.yml'
+permissions:
+  contents: read
+concurrency:
+  group: codeverity-container-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production container
+        run: docker build -t codeverity-ai:ci .
+      - name: Run production container in mock mode
+        run: |
+          docker run -d --name codeverity-ci -p 127.0.0.1:8000:8000 -e CODEVERITY_ENABLE_LIVE=0 -e CODEVERITY_SECURE_COOKIE=0 codeverity-ai:ci
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/api/health > /tmp/codeverity-health.json; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/api/health
+          curl -fsS http://127.0.0.1:8000/api/samples > /tmp/codeverity-samples.json
+          python - <<'PY'
+          import json
+          assert len(json.load(open("/tmp/codeverity-samples.json"))) == 10
+          PY
+          for route in / /queue /how; do
+            curl -fsS "http://127.0.0.1:8000$route" -o /tmp/codeverity-page.html
+            grep -q "CodeVerity AI" /tmp/codeverity-page.html
+            grep -q "Brajesh Kumar" /tmp/codeverity-page.html
+          done
+          curl -fsS http://127.0.0.1:8000/favicon.svg -o /tmp/codeverity-icon.svg
+          grep -q "<svg" /tmp/codeverity-icon.svg
+      - name: Container logs
+        if: always()
+        run: docker logs codeverity-ci || true
+      - name: Clean up
+        if: always()
+        run: docker rm -f codeverity-ci || true
