@@ -1,5 +1,10 @@
-# Deployment preparation
+# Deployment
 
-A static project description can be hosted separately from the review application. GitHub Pages cannot run FastAPI or Streamlit. The local application is intended for a Python-capable host or container service; the React build can be served by the backend. Do not publish the executable application before source rights, dependency and security review are complete.
+The application requires a Python-capable host. GitHub Pages cannot execute FastAPI or Streamlit. Use the [Dockerfile](../Dockerfile) and [Render blueprint](../render.yaml).
 
-Before deployment, use an isolated environment, build and verify the frontend, run API tests, require HTTPS, configure secure cookies and keep live model requests disabled by default. Never include credentials or review data in deployment artifacts. Verify actual health and browser behavior before publishing a live URL.
+~~~bash
+docker build -t codeverity-ai .
+docker run --rm -p 8000:8000 codeverity-ai
+~~~
+
+Connect the repository to a Render Blueprint and verify the Docker build and /api/health. Keep live inference disabled by default, use HTTPS secure cookies, and configure approved origins. Do not expose credentials or private submissions. The Streamlit alternative runs app/main.py. Production deployment requires further work on authentication, shared storage, and rate controls. No live URL has been verified yet.

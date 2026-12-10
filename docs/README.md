@@ -1,21 +1,18 @@
 # CodeVerity AI documentation
 
-The public repository currently documents the proposed adaptation and its release gates.
+Maintainer: Brajesh Kumar · [brajesh31-dev](https://github.com/brajesh31-dev)
 
-| Document | Purpose |
+| Guide | Focus |
 | --- | --- |
-| [Project overview](../README.md) | Features, identity and preparation status |
-| [Provenance](../PROVENANCE.md) | Original attribution and redistribution rights |
-| [Security](../SECURITY.md) | Security release criteria |
-| [Accessibility](../ACCESSIBILITY.md) | Interface review |
-| [Roadmap](../ROADMAP.md) | Remaining phases |
-| [Contribution guide](../CONTRIBUTING.md) | Repository participation |
-| [Support](../SUPPORT.md) | Issue reporting |
-| [Privacy](../PRIVACY.md) | Data-handling boundaries |
-| [Disclaimer](../DISCLAIMER.md) | Review and evaluation limitations |
-| [Maintainers](../MAINTAINERS.md) | Adaptation maintenance identity |
-| [Changelog](../CHANGELOG.md) | Repository changes |
-| [Testing](testing.md) | Verification plan |
-| [Deployment](deployment.md) | Release and hosting requirements |
-
-Installation, API, evaluation and deployment guides for the executable application will be published with authorized source material.
+| [Project README](../README.md) | Features, setup, architecture and evaluation |
+| [Historical opportunity report](AI_Opportunity_Report.md) | Original project context |
+| [Technical approach](Technical_Approach.md) | Design and original evaluation |
+| [Evaluation](../eval/results.md) | Historical labeled-set results |
+| [Testing](testing.md) | Verification |
+| [Deployment](deployment.md) | Docker and hosting |
+| [Security](../SECURITY.md) | Runtime safeguards |
+| [Privacy](../PRIVACY.md) | Data boundaries |
+| [Provenance](../PROVENANCE.md) | Ownership and historical attribution |
+| [License](../LICENSE) | MIT for project-owned material |
+| [External notices](../THIRD_PARTY_LICENSES.md) | Upstream evaluation sample terms |
+| [Roadmap](../ROADMAP.md) | Remaining work |

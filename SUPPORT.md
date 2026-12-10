@@ -1,3 +1,3 @@
 # Support
 
-For questions about the project preparation, open a focused issue in [CodeVerity-AI](https://github.com/brajesh31-dev/CodeVerity-AI). Describe the problem, expected behavior and relevant environment without providing credentials or confidential code. Security concerns should follow [SECURITY.md](SECURITY.md). A deployed application and response-time commitment are not currently available.
+Open a focused reproducible issue with the commit, runtime version, redacted error and synthetic input. Start with the [README](README.md) and [documentation](docs/README.md). Do not include credentials or confidential code. Report vulnerabilities privately following [SECURITY.md](SECURITY.md). Maintainer: Brajesh Kumar.

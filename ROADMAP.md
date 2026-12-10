@@ -2,14 +2,13 @@
 
 | Stage | Status |
 | --- | --- |
-| Local project analysis | Completed |
+| Project analysis | Completed |
 | Local identity and branding | Completed |
-| Local source hardening and Python regression tests | Completed |
-| Public branding and documentation preparation | In progress |
-| Frontend dependency installation and browser audit | Pending |
-| Original source redistribution and license authorization | Pending |
-| Complete public source import | Pending |
-| Full technical documentation and CI | Pending |
-| Deployment and release | Pending |
+| Source hardening and Python regression tests | Completed locally |
+| Source and asset import to GitHub | Completed |
+| MIT license and consolidated upstream notices | Completed |
+| Frontend build and CI | Verification pending |
+| Independent browser audit | Pending |
+| Live deployment and release | Pending |
 
-Release decisions require source rights clearance, dependency and security review, frontend build evidence, and verified deployment. The public repository is not yet an executable application.
+Release decisions require green CI, dependency and security review, verified deployment, and accurate claims. Anonymous demo sessions are not a production authentication solution.

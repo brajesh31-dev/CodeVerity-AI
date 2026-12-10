@@ -1,5 +1,5 @@
 # Privacy
 
-This public repository contains preparation documentation and branding; it is not an operational review service. The local adaptation is designed to accept public pull-request links or pasted diffs, with per-session review storage and optional external model inference. Do not submit proprietary code, secrets or personal data without appropriate authorization.
+CodeVerity AI accepts public PR URLs or pasted diffs. API review data is scoped to anonymous browser sessions and kept in memory; restarting the process clears it. Do not submit confidential code, credentials or personal data without authorization.
 
-Live model processing must remain disabled by default. Operators must review provider retention and access terms and obtain consent before sending code to a provider. Anonymous session isolation does not establish authenticated user identity. Review retention, logging, session expiration and access controls before production use.
+Live provider calls are disabled by default and require operator enablement and user consent. Review provider retention and processing terms before live use. Process-local sessions are not authenticated user accounts. Review logging, retention, authentication and rate limits before production deployment. See [security](SECURITY.md).

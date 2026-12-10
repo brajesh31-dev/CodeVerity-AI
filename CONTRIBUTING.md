@@ -1,5 +1,5 @@
 # Contributing
 
-This repository is currently limited to independently prepared documentation and branding. Propose focused changes with clear descriptions and accurate attribution. Do not upload the original application archive, third-party source code, reports or evaluation samples unless redistribution rights are established.
+CodeVerity AI is maintained by Brajesh Kumar. Use focused branches, synthetic fixtures and actual test evidence. Preserve review schemas and session isolation. Do not commit credentials, private code or generated stores.
 
-Keep credentials, private code and sensitive evaluation data out of public issues. After source publication is authorized, use synthetic fixtures for tests and document any changes to API, privacy or review behavior. Consult [security](SECURITY.md) and [provenance](PROVENANCE.md).
+Run python -m pytest -q, then npm ci and npm run build in frontend. Update relevant documentation and the changelog. Preserve applicable upstream notices. Report security concerns privately according to [SECURITY.md](SECURITY.md).

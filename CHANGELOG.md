@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- Initialize the public documentation and branding workspace for CodeVerity AI.
-- Add contribution templates, maintainer metadata, configuration example and privacy guidance.
-- Add documentation-link and SVG validation.
-- Prepare the local adaptation with new branding and additional security regression tests; original application publication remains pending rights clearance.
-- No executable release or live deployment has been published.
+- Rebrand the project as CodeVerity AI.
+- Import the complete hardened source, frontend, evaluation fixtures and tests.
+- Add session isolation, request limits, public-repository verification, explicit live mode consent, and regression tests.
+- Add Brajesh Kumar MIT license, governance documentation and GitHub validation infrastructure.
+- Remove the licenses directory and consolidate external evaluation notices into THIRD_PARTY_LICENSES.md.
+
+The local Python test suite passed 56 tests. Frontend and deployment checks require separate verification.
