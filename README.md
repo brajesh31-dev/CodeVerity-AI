@@ -10,7 +10,10 @@ The full hardened source has been imported. Historical reports and evaluation ar
 
 **AI-assisted first-pass pull request review and mentor triage, with static checks, structured feedback and code similarity analysis.**
 
-- **Deployment:** no deployment of this adaptation has been performed.
+- **Project showcase:** [Live on GitHub Pages](https://brajesh31-dev.github.io/CodeVerity-AI/) — verified static documentation and real application screenshots.
+- **Full application:** Render web service not yet provisioned; deploy the React + FastAPI application using the button below.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/brajesh31-dev/CodeVerity-AI)
 - **Reports:** [AI Opportunity Report](docs/AI_Opportunity_Report.md) · [Technical Approach](docs/Technical_Approach.md) · [Evaluation results](eval/results.md)
 
 ## Table of contents
@@ -30,13 +33,19 @@ The full hardened source has been imported. Historical reports and evaluation ar
 - [Documentation and maintenance](#documentation-and-maintenance)
 - [License](#license)
 
-## Historical screenshots (original project, before rebranding)
+## Current application screenshots
 
 | Review (intern view) | Mentor queue | How it works |
 |---|---|---|
 | ![Review page](docs/img/review.png) | ![Mentor queue](docs/img/queue.png) | ![How it works](docs/img/how.png) |
 
-The React + Tailwind UI uses new indigo design tokens in [`frontend/src/theme.ts`](frontend/src/theme.ts), served by a FastAPI backend. Historical screenshots are preserved for provenance; new screenshots have not yet been captured. The original Streamlit demo is kept as a fallback (see below).
+These are actual Chromium captures of the CodeVerity AI React + FastAPI application in mock mode, with Brajesh Kumar branding. All three previous screenshots were replaced. [Capture provenance](docs/img/CAPTURE.md) records the source commit and successful browser run.
+
+| Mobile review | Mobile queue | Mobile guide |
+|---|---|---|
+| ![Mobile review](docs/img/mobile-review.png) | ![Mobile mentor queue](docs/img/mobile-queue.png) | ![Mobile guide](docs/img/mobile-how.png) |
+
+The interface uses indigo design tokens in [theme.ts](frontend/src/theme.ts). The Streamlit interface remains available as an alternative.
 
 ## Why
 
@@ -120,7 +129,7 @@ python data/build_samples.py   # regenerate sample diffs
 
 ## Security hardening and verification
 
-56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. The imported baseline subsequently passed Python CI and the TypeScript/Vite production build on GitHub Actions. Browser verification and deployment remain separate release gates. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
+56 Python tests passed in the local preparation environment, including 12 new regression cases. This is not a production authentication system. The imported baseline subsequently passed Python CI and the TypeScript/Vite production build on GitHub Actions. The Chromium desktop/mobile smoke test subsequently passed for all three routes. The GitHub Pages showcase is deployed and passed its public asset health checks; full hosted backend deployment remains a separate release gate. Read [SECURITY.md](SECURITY.md) for the implemented controls and limits.
 
 ## Environment variables
 
@@ -163,7 +172,7 @@ docs/                   AI_Opportunity_Report.md, Technical_Approach.md
 ## Render deployment
 
 1. Confirm the latest Python and frontend verification before deploying.
-2. In Render choose **New → Blueprint** and select the repo. `render.yaml` defines one Docker web service (the [`Dockerfile`](Dockerfile) builds the frontend with `npm ci && npm run build`, installs the Python requirements, and starts `uvicorn api.server:app --host 0.0.0.0 --port $PORT`).
+2. Use the Deploy to Render button above, or in Render choose **New → Blueprint** and select the repo. `render.yaml` defines one Docker web service (the [`Dockerfile`](Dockerfile) builds the frontend with `npm ci && npm run build`, installs the Python requirements, and starts `uvicorn api.server:app --host 0.0.0.0 --port $PORT`).
 3. Keep mock mode enabled for a public demo; configure any optional credentials only in the hosting platform settings. Keep secure cookies enabled on HTTPS. Review [security boundaries](SECURITY.md) before enabling live mode.
 4. After the deploy, check `https://<service>.onrender.com/api/health` and paste the URL at the top of this README. Free instances sleep when idle, so the first request can take about a minute.
 
