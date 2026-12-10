@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the maintained CodeVerity AI adaptation and preserve the original credits documented in PROVENANCE.md."
+title: "CodeVerity AI"
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Brajesh
+    affiliation: "Independent maintainer"
+    website: https://brajesh31.com/
+repository-code: https://github.com/brajesh31-dev/CodeVerity-AI
+license: MIT
+abstract: "AI-assisted pull-request review and mentor triage, with deterministic static checks, similarity analysis and optional model-assisted feedback."
