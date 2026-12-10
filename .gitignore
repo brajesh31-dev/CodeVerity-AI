@@ -1,0 +1,24 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+# Runtime data
+*.log
+data/store.json
+data/tmp*
+# Editor / OS
+.DS_Store
+.idea/
