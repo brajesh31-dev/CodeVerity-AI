@@ -22,3 +22,6 @@ data/tmp*
 # Editor / OS
 .DS_Store
 .idea/
+
+# Browser test artifacts
+browser-artifacts/
