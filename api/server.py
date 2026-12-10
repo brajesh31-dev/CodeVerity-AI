@@ -38,7 +38,13 @@ DIST = ROOT / "frontend" / "dist"
 MAX_DIFF_BYTES = 300_000
 RATE_LIMIT = 30           # reviews per IP per hour (protects LLM quota on a public demo)
 
-app = FastAPI(title="CodeVerity AI API", version="1.0.0")
+app = FastAPI(
+    title="CodeVerity AI API",
+    version="1.0.0",
+    description="AI-assisted pull request review and mentor triage. Maintained by Brajesh Kumar. Automated recommendations are advisory.",
+    contact={"name": "Brajesh Kumar", "url": "https://github.com/brajesh31-dev/CodeVerity-AI"},
+    license_info={"name": "MIT", "url": "https://github.com/brajesh31-dev/CodeVerity-AI/blob/main/LICENSE"},
+)
 sessions = Sessions()
 _hits: dict[str, deque] = defaultdict(deque)
 _lock = threading.Lock()
