@@ -12,7 +12,7 @@ export function Logo() {
       </span>
       <span className="leading-none">
         <span className="block font-headline text-[17px] font-extrabold text-ink">CodeVerity AI</span>
-        <span className="hint block !text-[10px] uppercase tracking-[0.18em]">for developer teams</span>
+        <span className="hint block !text-[10px] uppercase tracking-[0.18em]">AI review by Brajesh Kumar</span>
       </span>
     </span>
   );
