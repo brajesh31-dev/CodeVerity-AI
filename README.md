@@ -13,7 +13,7 @@ The full hardened source has been imported. Historical reports and evaluation ar
 - **Project showcase:** [Live on GitHub Pages](https://brajesh31-dev.github.io/CodeVerity-AI/) — verified static documentation and real application screenshots.
 - **Full application:** [Launch CodeVerity AI](https://codeverity-ai.onrender.com/) — live React + FastAPI service in mock mode.
 - **API:** [Interactive documentation](https://codeverity-ai.onrender.com/docs) · [Health](https://codeverity-ai.onrender.com/api/health).
-- **Showcase:** [GitHub Pages](https://brajesh31-dev.github.io/CodeVerity-AI/).
+- **🧪 First review:** [Walk through a bundled sample in mock mode](docs/review-workflow.md).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/brajesh31-dev/CodeVerity-AI)
 - **Reports:** [AI Opportunity Report](docs/AI_Opportunity_Report.md) · [Technical Approach](docs/Technical_Approach.md) · [Evaluation results](eval/results.md)
@@ -21,6 +21,7 @@ The full hardened source has been imported. Historical reports and evaluation ar
 ## Table of contents
 
 - [Overview and features](#why)
+- [Sample review and mentor triage](docs/review-workflow.md)
 - [Application architecture](#application-architecture)
 - [Technology stack](#technology-stack)
 - [Quickstart](#quickstart-react-frontend--fastapi-recommended)
