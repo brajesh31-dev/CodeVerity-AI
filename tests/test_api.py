@@ -219,6 +219,24 @@ def test_cookie_and_cache_control(client):
     assert r.headers['cache-control'] == 'no-store'
 
 
+def test_session_cookie_is_issued_and_refreshed_by_server(client):
+    from api.session import COOKIE
+
+    stale = 'browser-session-not-in-store'
+    sample_note = "--- a/notes.txt\n+++ b/notes.txt\n@@ -1 +1 @@\n-Today\n+Tomorrow\n"
+    first = client.post('/api/review', json={'diff': sample_note}, headers={'Cookie': f'{COOKIE}={stale}'})
+    assert first.status_code == 200
+    issued = first.cookies[COOKIE]
+    assert issued != stale and len(issued) == 43
+    assert server.sessions.active[issued].cookie_id == issued
+
+    again = client.post('/api/review', json={'diff': sample_note, 'title': 'Another note'})
+    assert again.status_code == 200
+    assert again.cookies[COOKIE] == issued
+    assert len(server.sessions.active) == 1
+    assert client.get('/api/reviews/' + first.json()['id']).status_code == 200
+
+
 def test_cross_site_mutation_rejected(client):
     assert client.post('/api/review', json={'diff': VULN}, headers={'Origin': 'https://other.example'}).status_code == 403
     assert client.post('/api/reset', headers={'Sec-Fetch-Site': 'cross-site'}).status_code == 403
