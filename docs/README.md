@@ -8,6 +8,7 @@ Maintainer: Brajesh Kumar · [brajesh31-dev](https://github.com/brajesh31-dev)
 | [Historical opportunity report](AI_Opportunity_Report.md) | Original project context |
 | [Technical approach](Technical_Approach.md) | Design and original evaluation |
 | [Evaluation](../eval/results.md) | Historical labeled-set results |
+| [Sample review and triage](review-workflow.md) | Safe mock-mode walkthrough and human review checks |
 | [Testing](testing.md) | Verification |
 | [Deployment](deployment.md) | Docker and hosting |
 | [Security](../SECURITY.md) | Runtime safeguards |
