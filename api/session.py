@@ -23,6 +23,7 @@ class Session:
     cache: dict[str, tuple[float, str]] = field(default_factory=dict)
     lock: threading.RLock = field(default_factory=threading.RLock)
     touched: float = field(default_factory=time.monotonic)
+    cookie_id: str = field(default_factory=lambda: secrets.token_urlsafe(32), repr=False)
 
     def __post_init__(self):
         preload_samples(self.store)
@@ -42,23 +43,24 @@ class Sessions:
                         del self.active[key]
                     finally:
                         session.lock.release()
-            sid = request.cookies.get(COOKIE, "")
-            if sid in self.active:
-                session = self.active[sid]
+            lookup_id = request.cookies.get(COOKIE, "")
+            session = self.active.get(lookup_id)
+            if session is not None:
                 session.touched = now
                 if response is not None:
-                    self._cookie(request, response, sid)
+                    self._cookie(request, response, session)
                 return session
             if response is None:
                 return self.samples
             if len(self.active) >= MAX_SESSIONS:
                 raise HTTPException(503, "Demo session capacity reached. Try again later.")
-            sid = secrets.token_urlsafe(32)
-            session = self.active[sid] = Session()
-            self._cookie(request, response, sid)
+            session = Session()
+            self.active[session.cookie_id] = session
+            self._cookie(request, response, session)
             return session
 
     @staticmethod
-    def _cookie(request, response, sid):
-        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", path="/api", max_age=TTL,
+    def _cookie(request, response, session: Session):
+        # The incoming cookie selects a session; only the server-issued ID is serialized.
+        response.set_cookie(COOKIE, session.cookie_id, httponly=True, samesite="strict", path="/api", max_age=TTL,
                             secure=request.url.scheme == "https" or os.getenv("CODEVERITY_SECURE_COOKIE") == "1")
